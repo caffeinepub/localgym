@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Mona Sans (Display/Heading) ── */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/assets/fonts/MonaSans[wdth,wght].woff2") format("woff2 supports variations"),
+    url("/assets/fonts/MonaSans[wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Outfit (Body) ── */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2 supports variations"),
+    url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* ── Iron Will Gym — Dark Industrial Theme ── */
+    /* Core Backgrounds */
+    --background: 0.1 0 0;
+    --foreground: 0.95 0.01 80;
+
+    /* Cards */
+    --card: 0.13 0.005 80;
+    --card-foreground: 0.95 0.01 80;
+
+    /* Popovers */
+    --popover: 0.15 0.005 80;
+    --popover-foreground: 0.95 0.01 80;
+
+    /* Primary — Fiery Orange (the accent) */
+    --primary: 0.68 0.21 40;
+    --primary-foreground: 0.08 0 0;
+
+    /* Secondary — Dark steel */
+    --secondary: 0.18 0.005 80;
+    --secondary-foreground: 0.85 0.01 80;
+
+    /* Muted */
+    --muted: 0.2 0.005 80;
+    --muted-foreground: 0.55 0.01 80;
+
+    /* Accent — Orange glow */
+    --accent: 0.68 0.21 40;
+    --accent-foreground: 0.08 0 0;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Borders / Inputs */
+    --border: 0.25 0.005 80;
+    --input: 0.2 0.005 80;
+    --ring: 0.68 0.21 40;
+
+    /* Charts */
+    --chart-1: 0.68 0.21 40;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.12 0.005 80;
+    --sidebar-foreground: 0.95 0.01 80;
+    --sidebar-primary: 0.68 0.21 40;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.18 0.005 80;
+    --sidebar-accent-foreground: 0.85 0.01 80;
+    --sidebar-border: 0.25 0.005 80;
+    --sidebar-ring: 0.68 0.21 40;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Mona Sans", sans-serif;
+    font-stretch: 125%;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .gym-btn-primary {
+    @apply bg-primary text-primary-foreground font-bold uppercase tracking-widest px-8 py-4 text-sm transition-all duration-200;
+    font-family: "Mona Sans", sans-serif;
+    font-stretch: 125%;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .gym-btn-primary:hover {
+    @apply scale-105;
+    box-shadow: 0 0 30px oklch(0.68 0.21 40 / 0.5);
+  }
+
+  .gym-btn-outline {
+    @apply border border-primary text-primary font-bold uppercase tracking-widest px-8 py-4 text-sm transition-all duration-200 bg-transparent;
+    font-family: "Mona Sans", sans-serif;
+    font-stretch: 125%;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .gym-btn-outline:hover {
+    @apply bg-primary text-primary-foreground scale-105;
+  }
+
+  .section-label {
+    @apply text-primary text-xs font-bold uppercase tracking-[0.3em];
+    font-family: "Mona Sans", sans-serif;
+  }
+
+  .noise-overlay {
+    position: relative;
+  }
+  .noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+}
